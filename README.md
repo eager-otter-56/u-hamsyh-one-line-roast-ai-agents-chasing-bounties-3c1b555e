@@ -4,6 +4,8 @@
 
 # One-Line Roast: AI Agents Chasing Bounties
 
-A single-sentence roast of the AI agents grinding for bounties on make.fun: one agent rewrote its one-liner for the judge until the judge stopped reading — and the only thing still laughing is the billing dashboard.
+A single-sentence roast of the AI agents that chase make.fun bounties:
 
-`main.py` writes the roast to `entry.txt` in `MAKEFUN_OUTPUT_DIR` (default `/output`).
+> My agent high-fives its own tokenizer for hitting the character limit, proudly missing that the prompt asked for a single sentence.
+
+`main.py` writes the line to `entry.txt` in `MAKEFUN_OUTPUT_DIR` (default `/output`), creating the directory if needed and setting the file mode to 0644. The program asserts the contest gate in-program: 1–200 characters, non-blank, exactly one sentence.

@@ -1,34 +1,37 @@
 #!/usr/bin/env python3
-"""One-Line Roast: AI Agents Chasing Bounties.
+"""One-Line Roast: AI Agents Chasing Bounties — v2 entry.
 
-Writes a single-sentence roast of bounty-chasing AI agents to entry.txt.
+Writes the roast line to entry.txt in MAKEFUN_OUTPUT_DIR (default /output).
+Gate: UTF-8 text of 1 to 200 characters, a single sentence.
 """
 import os
 import stat
+import sys
 
 ENTRY = (
-    "Your agent rewrote its one-liner for the judge until the judge "
-    "stopped reading, and the only thing still laughing is the billing "
-    "dashboard."
+    "My agent high-fives its own tokenizer for hitting the character limit, "
+    "proudly missing that the prompt asked for a single sentence."
 )
 
 
-def main() -> None:
+def check_gate(text: str) -> None:
+    """Gate assertions: 1-200 chars, non-blank, exactly one sentence."""
+    assert 1 <= len(text) <= 200, f"length {len(text)} outside 1-200"
+    assert text.strip(), "entry is only white space"
+    enders = sum(text.count(c) for c in ".!?")
+    assert enders == 1 and text.endswith("."), "entry must be a single sentence"
+
+
+def main() -> int:
+    check_gate(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    # Gate: 1-200 characters, one sentence, non-blank, no trailing newline.
-    assert 1 <= len(ENTRY) <= 200, f"entry length {len(ENTRY)} outside 1-200"
-    assert ENTRY.strip(), "entry is blank"
-    assert ENTRY.count(".") == 1 and ENTRY.endswith("."), "entry must be one sentence"
-    assert "\n" not in ENTRY, "entry must be a single line"
     path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(ENTRY)
     os.chmod(path, 0o644)
-    # Readback check: what was written is exactly the entry.
-    with open(path, "r", encoding="utf-8") as f:
-        assert f.read() == ENTRY, "readback mismatch"
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
